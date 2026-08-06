@@ -160,7 +160,7 @@
       margin-bottom: 2rem;
     }
 
-    /* Dynamic Headings with Varied Fonts & Colors */
+    /* Dynamic Headings */
     .section-title {
       font-family: 'Cinzel', serif;
       font-size: 2.5rem;
@@ -173,10 +173,10 @@
 
     /* ==================== PAGE 1: HOME ==================== */
     .home-bg-banner {
-      /* HOME BACKGROUND IMAGE PLACEHOLDER */
-      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)), 
-                  url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=1200&auto=format&fit=crop') center/cover;
-      height: 300px;
+      /* UPDATED BACKGROUND IMAGE: 1000044659.jpg */
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), 
+                  url('1000044659.jpg') center/cover no-repeat;
+      height: 320px;
       border-radius: 15px;
       display: flex;
       align-items: center;
@@ -250,7 +250,7 @@
       font-weight: bold;
     }
 
-    /* ==================== PAGE 3: SKILLS ==================== */
+    /* ==================== PAGE 3: SKILLS & CERTS ==================== */
     .skills-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
@@ -274,34 +274,51 @@
       margin-top: 3rem;
     }
 
-    .cert-card {
-      border: 2px dashed var(--accent-green);
-      padding: 1.5rem;
-      border-radius: 10px;
-      margin-top: 1rem;
-      background-color: #eef9f5;
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 1.5rem;
     }
 
-    .cert-img-placeholder {
+    .cert-card {
+      border: 2px dashed var(--accent-green);
+      padding: 1.2rem;
+      border-radius: 12px;
+      background-color: #eef9f5;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cert-card h4 {
+      font-family: 'Montserrat', sans-serif;
+      color: #10ac84;
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+    }
+
+    .cert-img-box {
       width: 100%;
-      max-width: 500px;
-      height: 250px;
-      border: 3px dashed #b2bec3;
-      border-radius: 10px;
+      height: 220px;
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+      overflow: hidden;
+      background-color: #dfe6e9;
       display: flex;
       align-items: center;
       justify-content: center;
-      background-color: #dfe6e9;
-      color: #636e72;
-      margin-top: 1rem;
-      font-weight: bold;
-      overflow: hidden;
     }
 
-    .cert-img-placeholder img {
+    .cert-img-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .cert-img-box img:hover {
+      transform: scale(1.03);
     }
 
     /* ==================== PAGE 4: EXPERIENCE ==================== */
@@ -380,7 +397,7 @@
     <!-- ==================== SIDEBAR DASHBOARD ==================== -->
     <aside class="sidebar">
       <div class="profile-box">
-        <!-- Profile Image Slot -->
+        <!-- Profile Image Placeholder -->
         <img src="https://via.placeholder.com/150" alt="Agostino Ositu" class="profile-img" id="userProfilePic">
         <h2 class="profile-name">Agostino Ositu</h2>
         <p class="profile-title">B.Ed Science (IT) & Developer</p>
@@ -425,7 +442,7 @@
 
       <!-- SECTION 1: HOME PAGE -->
       <section id="home" class="content-section active">
-        <!-- Background Banner -->
+        <!-- Background Banner using 1000044659.jpg -->
         <div class="home-bg-banner">
           <div>
             <h1 class="home-banner-title">Welcome to My World</h1>
@@ -520,22 +537,36 @@
             </p>
           </div>
 
-          <!-- Certificates Sub-Section -->
+          <!-- Certificates Section with Images -->
           <div class="cert-section">
             <h2 class="section-title" style="font-size: 1.8rem;">Certificates Earned</h2>
-            <ul style="list-style-type: square; margin-left: 20px; font-size: 1.1rem; line-height: 2;">
-              <li>High School Computer Certificate</li>
-              <li>Networking Certificate (Maseno University in Partnership with Cisco)</li>
-              <li>Computer Software Certificate</li>
-            </ul>
 
-            <!-- Certificate Image Space Placeholder -->
-            <div class="cert-card">
-              <h4 style="font-family: 'Montserrat'; color: #10ac84;">Computer Software Certificate Preview:</h4>
-              <div class="cert-img-placeholder">
-                <!-- Replace 'src' below with your actual Certificate Image link or file path -->
-                <img src="YOUR_SOFTWARE_CERTIFICATE_IMAGE_HERE.jpg" alt="Insert Your Computer Software Certificate Image Here" onerror="this.parentElement.innerHTML='<p><i class=\'fa-solid fa-image fa-2x\'></i><br>Insert Computer Software Certificate Image Here<br>(Update src in code)</p>'">
+            <div class="cert-grid">
+              
+              <!-- 1. High School Computer Certificate -->
+              <div class="cert-card">
+                <h4><i class="fa-solid fa-certificate"></i> High School Computer Certificate</h4>
+                <div class="cert-img-box">
+                  <img src="aba6ccac-b5b8-4d16-8fb9-5526cd96b993-1_all_2788.jpg" alt="High School Computer Certificate" onerror="this.parentElement.innerHTML='<p style=\'text-align:center; padding:10px; color:#718096;\'><i class=\'fa-solid fa-file-image fa-2x\'></i><br>High School Certificate<br>(Image file missing)</p>'">
+                </div>
               </div>
+
+              <!-- 2. Maseno & Cisco Networking Certificate -->
+              <div class="cert-card">
+                <h4><i class="fa-solid fa-network-wired"></i> Networking Certificate (Maseno & Cisco)</h4>
+                <div class="cert-img-box">
+                  <img src="1000018022.jpg" alt="Maseno Partnership Cisco Networking Certificate" onerror="this.parentElement.innerHTML='<p style=\'text-align:center; padding:10px; color:#718096;\'><i class=\'fa-solid fa-file-image fa-2x\'></i><br>Networking Certificate<br>(Image file missing)</p>'">
+                </div>
+              </div>
+
+              <!-- 3. Computer Software Certificate -->
+              <div class="cert-card">
+                <h4><i class="fa-solid fa-laptop-code"></i> Computer Software Certificate</h4>
+                <div class="cert-img-box">
+                  <img src="YOUR_SOFTWARE_CERTIFICATE_IMAGE_HERE.jpg" alt="Computer Software Certificate" onerror="this.parentElement.innerHTML='<p style=\'text-align:center; padding:10px; color:#718096;\'><i class=\'fa-solid fa-file-image fa-2x\'></i><br>Software Certificate<br>(Insert image filename in code)</p>'">
+                </div>
+              </div>
+
             </div>
           </div>
 
